@@ -1,0 +1,115 @@
+{
+  "bookings": [
+    {
+      "id": 1780289160895,
+      "fullname": "AKAMAH PAUL",
+      "phone": "0599917653",
+      "roomtype": "standard",
+      "checkin": "2026-06-05",
+      "checkout": "2026-06-08",
+      "payment": "telecel",
+      "total": "Total: GHS 450.00 (3 night(s))",
+      "status": "Confirmed",
+      "date": "5/31/2026"
+    },
+    {
+      "id": 1780347716012,
+      "fullname": "AKAMAH PAUL",
+      "phone": "0599917653",
+      "roomtype": "vip",
+      "checkin": "2026-06-05",
+      "checkout": "2026-06-08",
+      "payment": "mtn",
+      "total": "Total: GHS 900.00 (3 night(s))",
+      "status": "Confirmed",
+      "date": "6/1/2026"
+    },
+    {
+      "id": 1780387786190,
+      "fullname": "ABUGRI AZIZ",
+      "phone": "0502345785",
+      "roomtype": "standard",
+      "checkin": "2026-06-02",
+      "checkout": "2026-06-10",
+      "payment": "cash",
+      "total": "Total: GHS 1200.00 (8 night(s))",
+      "status": "Confirmed",
+      "date": "6/1/2026"
+    },
+    {
+      "id": 1780387788763,
+      "fullname": "ABUGRI AZIZ",
+      "phone": "0502345785",
+      "roomtype": "standard",
+      "checkin": "2026-06-02",
+      "checkout": "2026-06-10",
+      "payment": "cash",
+      "total": "Total: GHS 1200.00 (8 night(s))",
+      "status": "Confirmed",
+      "date": "6/1/2026"
+    }
+  ],
+  "complaints": [],
+  "rooms": [
+    {
+      "id": 101,
+      "type": "Standard",
+      "price": 150,
+      "status": "Booked"
+    },
+    {
+      "id": 102,
+      "type": "Standard",
+      "price": 150,
+      "status": "Available"
+    },
+    {
+      "id": 103,
+      "type": "Standard",
+      "price": 150,
+      "status": "Available"
+    },
+    {
+      "id": 104,
+      "type": "Standard",
+      "price": 150,
+      "status": "Available"
+    },
+    {
+      "id": 105,
+      "type": "Standard",
+      "price": 150,
+      "status": "Available"
+    },
+    {
+      "id": 201,
+      "type": "VIP",
+      "price": 300,
+      "status": "Available"
+    },
+    {
+      "id": 202,
+      "type": "VIP",
+      "price": 300,
+      "status": "Available"
+    },
+    {
+      "id": 203,
+      "type": "VIP",
+      "price": 300,
+      "status": "Available"
+    },
+    {
+      "id": 204,
+      "type": "VIP",
+      "price": 300,
+      "status": "Available"
+    },
+    {
+      "id": 205,
+      "type": "VIP",
+      "price": 300,
+      "status": "Available"
+    }
+  ]
+}

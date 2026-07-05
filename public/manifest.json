@@ -1,0 +1,16 @@
+{
+    "name": "Anabah Guest House",
+    "short_name": "Anabah",
+    "description": "Anabah Guest House Booking System",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#1a5c1a",
+    "theme_color": "#1a5c1a",
+    "icons": [
+        {
+            "src": "icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        }
+    ]
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anabah Guest House</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1a5c1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Anabah">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <h1>🏨 Anabah Guest House</h1>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="complaints.html">Complaints</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h2>Welcome to Anabah Guest House</h2>
+        <p>Experience comfort and luxury at affordable prices</p>
+        <button onclick="window.location.href='booking.html'">
+            Book A Room Now
+        </button>
+    </div>
+
+    <!-- Rooms Section -->
+    <div class="rooms">
+        <h2>Our Rooms</h2>
+        <div class="room-cards">
+
+            <!-- Standard Room -->
+            <div class="card">
+                <h3>Standard Room</h3>
+                <p>✅ Fan</p>
+                <p>✅ Bed</p>
+                <p>✅ Washroom</p>
+                <p class="price">GHS 150 / Night</p>
+                <button onclick="window.location.href='booking.html'">
+                    Book Now
+                </button>
+            </div>
+
+            <!-- VIP Room -->
+            <div class="card">
+                <h3>VIP Room</h3>
+                <p>✅ Air Condition</p>
+                <p>✅ Fan</p>
+                <p>✅ Bed</p>
+                <p>✅ Washroom</p>
+                <p class="price">GHS 300 / Night</p>
+                <button onclick="window.location.href='booking.html'">
+                    Book Now
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Anabah Guest House. All Rights Reserved.</p>
+    </footer>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+            .then(function(reg) {
+                console.log('✅ Service Worker registered');
+            })
+            .catch(function(err) {
+                console.log('❌ Service Worker failed:', err);
+            });
+        }
+    </script>
+
+</body>
+</html>

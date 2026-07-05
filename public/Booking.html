@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book A Room - Anabah Guest House</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+    <style>
+        .booking-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .booking-container h2 {
+            color: #1a5c1a;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            color: #1a5c1a;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        .optional {
+            color: #999;
+            font-size: 13px;
+            font-weight: normal;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #90ee90;
+            border-radius: 5px;
+            font-size: 16px;
+            outline: none;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group select:focus { border-color: #1a5c1a; }
+        .price-display {
+            background-color: #f0fff0;
+            border: 2px solid #1a5c1a;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .price-display h3 {
+            color: #1a5c1a;
+            font-size: 22px;
+        }
+        .submit-btn {
+            background-color: #1a5c1a;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            width: 100%;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .submit-btn:hover {
+            background-color: #90ee90;
+            color: #1a5c1a;
+        }
+        .success-message {
+            display: none;
+            background-color: #90ee90;
+            color: #1a5c1a;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .error-message {
+            display: none;
+            background-color: #ffcccc;
+            color: #cc0000;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1>🏨 Anabah Guest House</h1>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms</a></li>
+            <li><a href="booking.html">Book Now</a></li>
+            <li><a href="complaints.html">Complaints</a></li>
+        </ul>
+    </nav>
+
+    <div class="booking-container">
+        <h2>🛏️ Book A Room</h2>
+
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullname"
+                placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phone"
+                placeholder="Enter your phone number">
+        </div>
+
+        <div class="form-group">
+            <label>
+                Email Address
+                <span class="optional">(Optional)</span>
+            </label>
+            <input type="text" id="email"
+                placeholder="Enter email (optional)">
+        </div>
+
+        <div class="form-group">
+            <label>Room Type</label>
+            <select id="roomtype" onchange="calculateTotal()">
+                <option value="">-- Select Room Type --</option>
+                <option value="standard">
+                    Standard Room - GHS 150/Night
+                </option>
+                <option value="vip">
+                    VIP Room - GHS 300/Night
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Check In Date</label>
+            <input type="date" id="checkin"
+                onchange="calculateTotal()">
+        </div>
+
+        <div class="form-group">
+            <label>Check Out Date</label>
+            <input type="date" id="checkout"
+                onchange="calculateTotal()">
+        </div>
+
+        <div class="form-group">
+            <label>Payment Method</label>
+            <select id="payment">
+                <option value="">-- Select Payment Method --</option>
+                <option value="mtn">MTN Mobile Money</option>
+                <option value="telecel">Telecel Cash</option>
+                <option value="cash">Cash On Arrival</option>
+            </select>
+        </div>
+
+        <div class="price-display">
+            <h3 id="totalPrice">Total: GHS 0.00</h3>
+        </div>
+
+        <button class="submit-btn" onclick="submitBooking()">
+            Confirm Booking
+        </button>
+
+        <div class="success-message" id="successMsg">
+            ✅ Booking Confirmed! We will contact you shortly.
+        </div>
+
+        <div class="error-message" id="errorMsg">
+            ❌ Something went wrong. Please try again.
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Anabah Guest House. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        function calculateTotal() {
+            var roomtype = document.getElementById('roomtype').value;
+            var checkin = document.getElementById('checkin').value;
+            var checkout = document.getElementById('checkout').value;
+            var pricePerNight = 0;
+            if (roomtype === 'standard') pricePerNight = 150;
+            if (roomtype === 'vip') pricePerNight = 300;
+            if (checkin && checkout && pricePerNight > 0) {
+                var start = new Date(checkin);
+                var end = new Date(checkout);
+                var nights = (end - start) / (1000 * 60 * 60 * 24);
+                if (nights > 0) {
+                    var total = nights * pricePerNight;
+                    document.getElementById('totalPrice').innerText =
+                        'Total: GHS ' + total + '.00 (' + nights + ' night(s))';
+                } else {
+                    document.getElementById('totalPrice').innerText =
+                        'Check out must be after check in!';
+                }
+            }
+        }
+
+        function submitBooking() {
+            var fullname = document.getElementById('fullname').value;
+            var phone = document.getElementById('phone').value;
+            var email = document.getElementById('email').value;
+            var roomtype = document.getElementById('roomtype').value;
+            var checkin = document.getElementById('checkin').value;
+            var checkout = document.getElementById('checkout').value;
+            var payment = document.getElementById('payment').value;
+            var total = document.getElementById('totalPrice').innerText;
+
+            if (!fullname || !phone || !roomtype ||
+                !checkin || !checkout || !payment) {
+                alert('Please fill in all required fields!');
+                return;
+            }
+
+            var amount = parseInt(total.replace(/[^0-9]/g, ''));
+
+            if (isNaN(amount) || amount <= 0) {
+                alert('Please select room type and dates first!');
+                return;
+            }
+
+            // Use email or generate one from phone
+            var payEmail = email ? email :
+                phone + '@anabahguesthouse.com';
+
+            // Cash payment skip Paystack
+            if (payment === 'cash') {
+                saveBooking(fullname, phone, email,
+                    roomtype, checkin, checkout, payment, total);
+                return;
+            }
+
+            // Paystack Payment
+            var handler = PaystackPop.setup({
+                key: 'pk_test_abf0352e9592ee5a5e6163f88c3bdb9bb90079ce',
+                email: payEmail,
+                amount: amount * 100,
+                currency: 'GHS',
+                ref: 'ANABAH_' + Date.now(),
+                metadata: {
+                    custom_fields: [
+                        {
+                            display_name: 'Guest Name',
+                            variable_name: 'guest_name',
+                            value: fullname
+                        },
+                        {
+                            display_name: 'Room Type',
+                            variable_name: 'room_type',
+                            value: roomtype
+                        }
+                    ]
+                },
+                callback: function(response) {
+                    console.log('Payment successful:', response);
+                    saveBooking(fullname, phone, email,
+                        roomtype, checkin, checkout, payment, total);
+                },
+                onClose: function() {
+                    alert('Payment window closed. Please try again.');
+                }
+            });
+            handler.openIframe();
+        }
+
+        function saveBooking(fullname, phone, email,
+            roomtype, checkin, checkout, payment, total) {
+            fetch('http://127.0.0.1:3000/api/booking', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    fullname: fullname,
+                    phone: phone,
+                    email: email,
+                    roomtype: roomtype,
+                    checkin: checkin,
+                    checkout: checkout,
+                    payment: payment,
+                    total: total
+                })
+            })
+            .then(function(response) { return response.json(); })
+            .then(function(data) {
+                if (data.success) {
+                    document.getElementById('successMsg')
+                        .style.display = 'block';
+                    document.getElementById('errorMsg')
+                        .style.display = 'none';
+                    setTimeout(function() {
+                        window.location.href = 'index.html';
+                    }, 3000);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(function(error) {
+                document.getElementById('errorMsg')
+                    .style.display = 'block';
+            });
+        }
+    </script>
+</body>
+</html>S
